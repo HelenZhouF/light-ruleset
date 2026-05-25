@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from .database import engine
 from .models import Base
 from .routers.rule_sets import router as rule_sets_router
+from .routers.rules import router as rules_router
 
 
 def _error_body(message: str, details: list[str] | None = None) -> dict:
@@ -55,3 +56,4 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
 
 app.include_router(rule_sets_router)
+app.include_router(rules_router)
