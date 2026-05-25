@@ -25,9 +25,30 @@ _COLUMN_MAP: dict[str, str] = {
     "version": "version",
 }
 
+_RULE_COLUMN_MAP: dict[str, str] = {
+    "name": "name",
+    "description": "description",
+    "conditional": "conditional",
+    "ruleFiredTrackingEnabled": "rule_fired_tracking_enabled",
+    "status": "status",
+    "commonRuleSetId": "common_rule_set_id",
+    "commonRuleSetVersionId": "common_rule_set_version_id",
+    "createdBy": "created_by",
+    "creationTimeStamp": "creation_time_stamp",
+    "modifiedBy": "modified_by",
+    "modifiedTimeStamp": "modified_time_stamp",
+    "version": "version",
+}
+
+_MODEL_COLUMN_MAPS: dict[str, dict[str, str]] = {
+    "RuleSet": _COLUMN_MAP,
+    "Rule": _RULE_COLUMN_MAP,
+}
+
 
 def _resolve_column(model_class: type, field: str) -> InstrumentedAttribute:
-    col_name = _COLUMN_MAP.get(field)
+    column_map = _MODEL_COLUMN_MAPS.get(model_class.__name__, _COLUMN_MAP)
+    col_name = column_map.get(field)
     if col_name is None:
         raise ValueError(f"Unknown filter field: {field}")
     return getattr(model_class, col_name)
